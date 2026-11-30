@@ -1,0 +1,93 @@
+{
+  "devices": [
+    {
+      "id": "infer-a",
+      "area": "furnace-7"
+    },
+    {
+      "id": "infer-b",
+      "area": "furnace-7"
+    },
+    {
+      "id": "infer-c",
+      "area": "furnace-8"
+    }
+  ],
+  "actors": [
+    {
+      "id": "shift-f7",
+      "role": "dispatch",
+      "area": "furnace-7"
+    },
+    {
+      "id": "process-f7",
+      "role": "process-registry",
+      "area": "furnace-7"
+    },
+    {
+      "id": "shift-f8",
+      "role": "dispatch",
+      "area": "furnace-8"
+    }
+  ],
+  "batches": [
+    {
+      "id": "heat-701",
+      "area": "furnace-7",
+      "primary": "infer-a",
+      "standby": "infer-b",
+      "screens": [
+        "east",
+        "west"
+      ]
+    },
+    {
+      "id": "heat-801",
+      "area": "furnace-8",
+      "primary": "infer-c",
+      "screens": [
+        "west"
+      ]
+    }
+  ],
+  "builds": [
+    {
+      "id": "predict-r7",
+      "area": "furnace-7",
+      "purposes": [
+        "production",
+        "comparison"
+      ]
+    },
+    {
+      "id": "predict-r8",
+      "area": "furnace-8",
+      "purposes": [
+        "production"
+      ]
+    }
+  ],
+  "suggestions": [
+    {
+      "batch": "heat-701",
+      "device": "infer-a",
+      "build": "predict-r7",
+      "text": "建议继续观察",
+      "seq": 1
+    },
+    {
+      "batch": "heat-701",
+      "device": "infer-b",
+      "build": "predict-r7",
+      "text": "建议复核样本",
+      "seq": 1
+    },
+    {
+      "batch": "heat-801",
+      "device": "infer-c",
+      "build": "predict-r8",
+      "text": "建议复核趋势",
+      "seq": 1
+    }
+  ]
+}
